@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Manak Sanghavi — Neo CV (Bright Text)</title>
+<style>
+  :root{
+    --bg:#05070d;
+    --panel:#0e1422cc;
+    --panel-solid:#0e1422;
+    --ink:#ffffff;          /* white text */
+    --muted:#cdd3ff;        /* soft bluish white */
+    --edge:#1b2740;
+    --accent:#64b0ff;
+    --accent-2:#b27aff;
+    --glow:0 0 25px rgba(100,176,255,.4),0 0 60px rgba(178,122,255,.25);
+    --rad:18px;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font:16px/1.6 "Inter",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 800px at 85% -10%, rgba(100,176,255,.1), transparent 60%),
+      radial-gradient(1200px 800px at -10% 110%, rgba(178,122,255,.1), transparent 60%),
+      linear-gradient(180deg,#04050a,#0a0e1e 60%,#0b1020);
+    overflow-x:hidden;
+  }
+
+  a{color:var(--accent)}
+  .orb{position:fixed;inset:auto;border-radius:50%;filter:blur(48px);opacity:.4;pointer-events:none;mix-blend:screen}
+  .orb.one{width:420px;height:420px;left:-120px;top:-80px;background:radial-gradient(circle,#64b0ff 0%,transparent 70%);animation:float1 14s ease-in-out infinite}
+  .orb.two{width:520px;height:520px;right:-160px;bottom:-140px;background:radial-gradient(circle,#b27aff 0%,transparent 70%);animation:float2 16s ease-in-out infinite}
+  @keyframes float1{50%{transform:translate(40px,30px) scale(1.05)}}
+  @keyframes float2{50%{transform:translate(-30px,-20px) scale(1.03)}}
+
+  .wrap{max-width:1100px;margin:48px auto;padding:0 22px 80px}
+
+  .nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .nav a{
+    text-decoration:none;font-weight:600;font-size:14px;
+    padding:10px 14px;border-radius:999px;border:1px solid var(--edge);
+    background:rgba(255,255,255,.06);backdrop-filter:blur(8px);
+    color:var(--ink)
+  }
+  .nav a:hover{box-shadow:var(--glow);}
+
+  .hero{
+    padding:28px;border:1px solid var(--edge);border-radius:22px;
+    background:rgba(255,255,255,.06);backdrop-filter:blur(10px);
+    box-shadow:0 10px 35px rgba(0,0,0,.4);
+  }
+  .headline{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  .avatar{width:88px;height:88px;border-radius:18px;background:linear-gradient(135deg,#64b0ff,#b27aff);box-shadow:var(--glow)}
+  .title{font-weight:900;font-size:clamp(28px,4.6vw,46px);letter-spacing:.3px;color:#fff}
+  .subtitle{color:var(--muted);margin-top:6px;font-size:15px}
+  .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--edge);color:#fff;text-decoration:none;font-size:14px}
+  .pill:hover{box-shadow:var(--glow)}
+  .pill svg{width:16px;height:16px;opacity:.9}
+
+  .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
+  @media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+
+  .section{border:1px solid var(--edge);border-radius:var(--rad);background:rgba(255,255,255,.05);padding:18px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-transform:uppercase;letter-spacing:.42px;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .badge .bar{height:10px;width:34px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));opacity:.8}
+  .item{border:1px solid var(--edge);border-radius:14px;padding:14px;background:rgba(255,255,255,.05)}
+  .item+.item{margin-top:12px}
+  .when{color:var(--muted);font-size:13px}
+  .h{font-weight:800;font-size:17px;margin:2px 0 6px;color:#fff}
+  .subh{color:var(--muted);font-size:14px;margin-bottom:8px}
+  .bullets{margin:8px 0 0 0;padding-left:18px}
+  .bullets li{margin:6px 0}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;padding:8px 10px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.07);color:#fff}
+  .marquee{overflow:hidden;border:1px dashed var(--edge);border-radius:12px;padding:8px;margin-top:10px;background:rgba(255,255,255,.04)}
+  .marquee .track{display:flex;gap:10px;width:max-content;animation:scroll 26s linear infinite}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  .timeline{position:relative;margin-left:6px;padding-left:16px}
+  .timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),transparent)}
+  .dot{position:relative;padding-left:14px}
+  .dot:before{content:"";position:absolute;left:-3px;top:.45em;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0%,#64b0ff 35%,#b27aff 65%);box-shadow:var(--glow)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  .footer{margin-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:12px}
+  .btn{border:1px solid var(--edge);background:rgba(255,255,255,.08);color:#fff;padding:10px 12px;border-radius:10px;cursor:pointer}
+  .btn:hover{box-shadow:var(--glow)}
+</style>
+</head>
+<body>
+<div class="orb one"></div><div class="orb two"></div>
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#interests">Interests</a>
+  </nav>
+
+  <header id="about" class="hero reveal">
+    <div class="headline">
+      <div class="avatar"></div>
+      <div>
+        <div class="title">Manak Sanghavi</div>
+        <div class="subtitle">Business Engineering student with pharmacy experience, analytical skills, and passion for innovation.</div>
+        <div class="contact">
+          <span class="pill">📍 Brussels, Belgium</span>
+          <a class="pill" href="mailto:manaksanghavi@gmail.com">✉️ manaksanghavi@gmail.com</a>
+          <a class="pill" href="tel:+32456421221">📞 +32 456 421 221</a>
+          <a class="pill" href="https://www.linkedin.com/in/manaksanghavi" target="_blank">🔗 LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee">
+      <div class="track">
+        <span class="chip">Operations</span><span class="chip">Budgeting</span><span class="chip">Cost Analysis</span>
+        <span class="chip">Python</span><span class="chip">SolidWorks</span><span class="chip">Microsoft Office</span>
+        <span class="chip">R</span><span class="chip">Communication</span><span class="chip">Leadership</span>
+        <span class="chip">Operations</span><span class="chip">Budgeting</span><span class="chip">Cost Analysis</span>
+        <span class="chip">Python</span><span class="chip">SolidWorks</span><span class="chip">Microsoft Office</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid-2">
+    <section id="experience" class="section reveal">
+      <div class="badge"><span class="bar"></span>Experience</div>
+      <div class="item">
+        <div class="h">Employee — Pharmacy</div>
+        <div class="subh">Retail operations & patient support</div>
+        <ul class="bullets">
+          <li>Managed stock rotation and removed expired products.</li>
+          <li>Maintained patient medication records accurately.</li>
+          <li>Digitized offline store; promoted generics, boosting profits ~20%.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="h">Event Planner — Organizations & Programs</div>
+        <div class="subh">Operations & community engagement</div>
+        <ul class="bullets">
+          <li>Planned and coordinated events with seamless execution.</li>
+          <li>Led volunteer management and logistics schedules.</li>
+          <li>Boosted community participation and donations.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education" class="section reveal">
+      <div class="badge"><span class="bar"></span>Education</div>
+      <div class="timeline">
+        <div class="dot item">
+          <div class="h">KU Leuven — Bachelor of Business Engineering</div>
+          <div class="when">Sep 2025 – Present</div>
+        </div>
+        <div class="dot item">
+          <div class="h">KU Leuven — Bachelor of Engineering</div>
+          <div class="when">Sep 2023 – Sep 2025</div>
+        </div>
+        <div class="dot item">
+          <div class="h">Brussels International Catholic School — A-levels</div>
+          <div class="when">Aug 2021 – Sep 2023</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section id="skills" class="section reveal">
+      <div class="badge"><span class="bar"></span>Skills</div>
+      <div class="item"><div class="h">Software Tools</div>
+        <div class="chips"><span class="chip">Microsoft Office</span><span class="chip">Python</span><span class="chip">SolidWorks</span><span class="chip">R</span></div>
+      </div>
+      <div class="item"><div class="h">Technical Skills</div>
+        <div class="chips"><span class="chip">Accounting Principles</span><span class="chip">Budgeting & Cost Analysis</span><span class="chip">Auditing Basics</span></div>
+      </div>
+      <div class="item"><div class="h">Languages</div>
+        <div class="chips"><span class="chip">English — Fluent</span><span class="chip">French — Intermediate</span></div>
+      </div>
+    </section>
+
+    <section id="interests" class="section reveal">
+      <div class="badge"><span class="bar"></span>Interests</div>
+      <div class="item">
+        <div class="chips">
+          <span class="chip">Entrepreneurship</span><span class="chip">Investing</span><span class="chip">Public Speaking</span>
+          <span class="chip">Event Management</span><span class="chip">Fitness</span><span class="chip">Travel</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer">
+    <span>Last updated: <span id="lu"></span></span>
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById("lu").textContent = new Date().toLocaleDateString();
+  const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("show");io.unobserve(x.target)}})},{threshold:.1});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
+
